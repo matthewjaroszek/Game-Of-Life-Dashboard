@@ -31,9 +31,9 @@ SETTLE_COL = None                           # None = use "settle_type" if presen
 DROP_END_TYPES = ["timeout", "growth"]      # removed before anything else
 DENSITY_RANGE = (0.10, 0.90)                # realized density kept; also the density slider's range
 SIZE_RANGE = None                           # e.g. (4, 32); None = whatever is in the data
-DENSITY_STEP = 0.01                         # density slider step = object grid resolution
+DENSITY_STEP = 0.01                          # density slider step = object grid resolution
 
-MIN_RUN_PCT = 0                          # hide objects found in fewer than this % of all runs
+MIN_RUN_PCT = 0                             # hide objects found in fewer than this % of all runs
 
 SETTLE_COLORS = {                           # also sets the stacking / legend order (sorted, like the plots)
     "extinct": "#E6194B",
