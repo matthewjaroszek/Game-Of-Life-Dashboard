@@ -1,6 +1,6 @@
 {
-  "title": "Game of Life Census",
-  "authors": "Matthew & Elijah",
+  "title": "Game of Life Dashboard",
+  "authors": "Matthew & Elijah - Group 17",
   "settle_types": [
     "extinct",
     "oscillating",
