@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game of Life Census</title>
+  <meta name="description" content="How random Game of Life boards settle, and which objects they leave behind." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Crect width='3' height='3' fill='%230e110f'/%3E%3Cpath fill='%23c8f26b' d='M1 0h1v1H1zM2 1h1v1H2zM0 2h3v1H0z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 3 3" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M1 0h1v1H1zM2 1h1v1H2zM0 2h3v1H0z"/></svg>
+      <span id="title">Game of Life Census</span>
+      <span id="authors" class="authors"></span>
+    </div>
+
+    <div class="filters">
+      <div class="filter">
+        <span class="lbl">Size</span>
+        <div class="dual" id="f-size">
+          <input type="range" aria-label="Minimum board size" />
+          <input type="range" aria-label="Maximum board size" />
+        </div>
+        <span class="num val" id="v-size">–</span>
+      </div>
+      <div class="filter">
+        <span class="lbl">Density</span>
+        <div class="dual" id="f-density">
+          <input type="range" aria-label="Minimum density" />
+          <input type="range" aria-label="Maximum density" />
+        </div>
+        <span class="num val" id="v-density">–</span>
+      </div>
+      <div class="runs-left"><span class="lbl">Runs</span><span class="num" id="v-runs">–</span></div>
+      <button class="btn" id="btn-reset">Reset</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="pane" id="p-density">
+      <h2 class="pane-title">Settle type by density</h2>
+      <div class="chart"><canvas id="c-density"></canvas></div>
+    </section>
+
+    <section class="pane" id="p-summary">
+      <h2 class="pane-title">Summary</h2>
+      <div class="kpis" id="kpis"></div>
+      <ul class="legend" id="legend"></ul>
+    </section>
+
+    <section class="pane" id="p-list">
+      <div class="list-mode" id="list-mode">
+        <div class="pane-head">
+          <h2 class="pane-title">Objects <span class="muted" id="list-count"></span></h2>
+          <div class="seg" id="tabs" role="tablist">
+            <button data-k="all" class="on" role="tab">All</button>
+            <button data-k="still" role="tab"><i class="dot t-still"></i>Still</button>
+            <button data-k="osc" role="tab"><i class="dot t-osc"></i>Osc</button>
+            <button data-k="ship" role="tab"><i class="dot t-ship"></i>Ship</button>
+          </div>
+        </div>
+        <div class="list-cols"><span>Shape</span><span>Runs it ends in</span></div>
+        <div class="list" id="list" tabindex="0"><div class="list-inner" id="list-inner"></div></div>
+      </div>
+
+      <div class="detail-mode" id="detail-mode" hidden>
+        <div class="pane-head">
+          <h2 class="pane-title"><span class="chip" id="d-kind">—</span></h2>
+          <button class="x" id="d-close" aria-label="Back to list">×</button>
+        </div>
+        <div class="apg num" id="d-apg">—</div>
+        <dl class="stats" id="d-stats"></dl>
+      </div>
+    </section>
+
+    <section class="pane" id="p-size">
+      <h2 class="pane-title">Settle type by size</h2>
+      <div class="chart"><canvas id="c-size"></canvas></div>
+    </section>
+
+    <section class="pane" id="p-heat">
+      <h2 class="pane-title">Median settle generation</h2>
+      <div class="chart"><canvas id="c-heat"></canvas></div>
+    </section>
+
+    <section class="pane" id="p-viewer">
+      <div class="pane-head">
+        <h2 class="pane-title" id="v-title">—</h2>
+        <div class="viewer-ctl">
+          <span class="num muted" id="v-phase"></span>
+          <button class="btn small" id="v-play" aria-label="Pause">Pause</button>
+        </div>
+      </div>
+      <div class="chart"><canvas id="c-viewer" aria-label="Selected object"></canvas></div>
+    </section>
+  </main>
+
+  <div class="tooltip" id="tooltip" hidden></div>
+  <div class="overlay" id="overlay"><div class="overlay-box"><div class="spinner"></div><p id="overlay-msg">Loading data…</p></div></div>
+
+  <script src="js/life.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

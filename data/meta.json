@@ -1,0 +1,35 @@
+{
+  "title": "Game of Life Census",
+  "authors": "Matthew & Elijah",
+  "settle_types": [
+    "extinct",
+    "oscillating",
+    "oscillating+ships",
+    "ships_only",
+    "still",
+    "still+ships"
+  ],
+  "settle_colors": [
+    "#E6194B",
+    "#4363D8",
+    "#3CB44B",
+    "#F58231",
+    "#911EB4",
+    "#42D4F4"
+  ],
+  "size_min": 4,
+  "size_max": 32,
+  "density_min": 0.1,
+  "density_max": 0.9,
+  "density_step": 0.01,
+  "density_bins": 80,
+  "n_runs": 993697,
+  "n_objects": 40,
+  "min_run_pct": 0.01,
+  "run_files": [
+    "runs_0.csv"
+  ],
+  "grid_files": [
+    "grid_0.csv"
+  ]
+}
