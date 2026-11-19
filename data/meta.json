@@ -24,7 +24,7 @@
   "density_step": 0.01,
   "density_bins": 80,
   "n_runs": 993697,
-  "n_objects": 40,
+  "n_objects": 37,
   "min_run_pct": 0.01,
   "run_files": [
     "runs_0.csv"
